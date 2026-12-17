@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Signed Android Release APK
 
 on:
   workflow_dispatch:
@@ -35,16 +35,28 @@ jobs:
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
-      - name: Compile Android Debug APK
+      - name: Compile Signed Android Release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           rm -f android/local.properties
           sed -i 's/\r$//' android/gradlew
           chmod +x android/gradlew
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$GITHUB_WORKSPACE/android/mulhat-release.keystore"
           cd android
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/mulhat-release.keystore" \
+            -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
+            --stacktrace
+          rm -f "$GITHUB_WORKSPACE/android/mulhat-release.keystore"
 
-      - name: Upload APK artifact
+      - name: Upload Signed Release APK
         uses: actions/upload-artifact@v6
         with:
-          name: mulhat-memoriser-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: mulhat-memoriser-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
