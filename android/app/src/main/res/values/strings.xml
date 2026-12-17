@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mulhat al-Irab Memoriser</string>
+    <string name="title_activity_main">Mulhat al-Irab Memoriser</string>
+    <string name="package_name">com.mulhat.memoriser</string>
+    <string name="custom_url_scheme">com.mulhat.memoriser</string>
+</resources>
