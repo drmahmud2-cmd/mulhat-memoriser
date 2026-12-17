@@ -1,29 +1,22 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# Dependencies & build outputs
 node_modules/
 dist/
 release/
 android/app/build/
 android/.gradle/
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
 android/local.properties
+
+# Private secrets & signing keys (never push to GitHub)
+generate_license_key.py
+*.jks
+*.keystore
+*.b64
+*.base64
+.env
+.env.*
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
