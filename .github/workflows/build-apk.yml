@@ -29,6 +29,9 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
+      - name: Generate Android icons and splash screen
+        run: npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0a3826' --splashBackgroundColor '#0a3826'
+
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
